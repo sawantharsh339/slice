@@ -1,0 +1,26 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("insurance.csv")
+
+X = df[['age', 'bmi', 'children']].values
+Y = df['charges'].values
+
+X = np.c_[np.ones(X.shape[0]), X]
+
+b = np.linalg.inv(X.T @ X) @ X.T @ Y
+
+print("Coefficients:", b)
+
+Y_pred = X @ b
+
+print("Predicted Charges:", Y_pred[:10])
+
+plt.plot(Y[:50], 'bo-', label="Actual Charges")
+plt.plot(Y_pred[:50], 'r*', label="Predicted Charges")
+plt.xlabel("Patient Record Number")
+plt.ylabel("Charges")
+plt.title("Medical Insurance Charges")
+plt.legend()
+plt.show()
