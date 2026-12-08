@@ -1,0 +1,24 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.tree import DecisionTreeRegressor, plot_tree
+
+data = {
+    'Buying_Price': ['Low','Low','Medium','High','High','High','Medium',
+                     'Low','Low','High','Low','Medium','Medium','High'],
+    'lug_boot': ['Small','Small','Small','Small','Big','Big','Big',
+                 'Small','Big','Big','Big','Small','Big','Small'],
+    'Safety': ['High','Low','High','High','High','Low','Low',
+               'High','High','High','Low','Low','High','Low'],
+    'Maintenance_Price': [25,30,46,45,52,23,43,35,38,46,48,52,44,30]
+}
+
+df = pd.DataFrame(data)
+
+X = pd.get_dummies(df.drop('Maintenance_Price', axis=1))
+y = df['Maintenance_Price']
+
+model = DecisionTreeRegressor()
+model.fit(X, y)
+
+plot_tree(model, feature_names=X.columns, filled=True)
+plt.show()
