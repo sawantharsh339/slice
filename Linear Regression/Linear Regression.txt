@@ -1,0 +1,32 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Read CSV file
+df = pd.read_csv("Cricket_chirps.csv")
+
+# Extract X and Y
+x = df["X"].to_numpy()
+y = df["Y"].to_numpy()
+
+# Calculate mean
+xm = np.mean(x)
+ym = np.mean(y)
+
+# Calculate slope and intercept
+m = np.sum((x-xm)*(y-ym)) / np.sum((x-xm)**2)
+b = ym - m*xm
+
+# Predict chirps
+temp = float(input("Enter temperature: "))
+prediction = m*temp + b
+print("Estimated chirps:", prediction)
+
+# Plot graph
+plt.scatter(x, y, color="black")
+plt.plot(x, m*x+b, color="blue")
+plt.xlabel("Temperature (°F)")
+plt.ylabel("Chirps per Second")
+plt.title("Cricket Chirps vs Temperature")
+plt.grid()
+plt.show()
