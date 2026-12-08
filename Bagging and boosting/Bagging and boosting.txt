@@ -1,0 +1,67 @@
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import BaggingClassifier, AdaBoostClassifier
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+# 1. Load Dataset
+df = pd.read_csv('data.csv')
+df = df.dropna(subset=[df.columns[-1]])
+
+# 2. Display Dataset
+print(df.head())
+
+# 3. Encode Target Column
+le = LabelEncoder()
+y = le.fit_transform(df.iloc[:, -1])
+
+# 4. Select Features
+X = pd.get_dummies(df.iloc[:, :-1]).fillna(0)
+
+# 5. Split Dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42
+)
+
+# 6. BAGGING
+bagging = BaggingClassifier(
+    estimator=DecisionTreeClassifier(),
+    n_estimators=100,
+    random_state=42
+)
+
+bagging.fit(X_train, y_train)
+y_pred_bag = bagging.predict(X_test)
+
+print("\n===== BAGGING =====")
+print("Accuracy:", accuracy_score(y_test, y_pred_bag) * 100)
+print("\nClassification Report")
+print(classification_report(y_test, y_pred_bag))
+print("Confusion Matrix")
+print(confusion_matrix(y_test, y_pred_bag))
+
+# 7. BOOSTING
+boost = AdaBoostClassifier(
+    n_estimators=100,
+    learning_rate=1,
+    random_state=42
+)
+
+boost.fit(X_train, y_train)
+y_pred_boost = boost.predict(X_test)
+
+print("\n===== BOOSTING =====")
+print("Accuracy:", accuracy_score(y_test, y_pred_boost) * 100)
+print("\nClassification Report")
+print(classification_report(y_test, y_pred_boost))
+print("Confusion Matrix")
+print(confusion_matrix(y_test, y_pred_boost))
+
+# 8. MODEL COMPARISON
+print("\n===== MODEL COMPARISON =====")
+print("Bagging Accuracy:", accuracy_score(y_test, y_pred_bag) * 100, "%")
+print("Boosting Accuracy:", accuracy_score(y_test, y_pred_boost) * 100, "%")
