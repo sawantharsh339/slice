@@ -1,0 +1,24 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+
+# Read CSV
+df = pd.read_csv('data.csv')
+
+# Select columns directly
+X = df[['Outlook', 'Temp', 'Humidity', 'Wind']]
+y = df['Play']
+
+# Convert categorical data into numbers
+X = pd.get_dummies(X)
+
+# Train model
+model = DecisionTreeClassifier(criterion='gini')
+model.fit(X, y)
+
+# Display tree
+plt.figure(figsize=(15, 8))
+plot_tree(model, feature_names=X.columns,
+          class_names=[str(c) for c in model.classes_],
+          filled=True)
+plt.show()
