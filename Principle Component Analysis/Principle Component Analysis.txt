@@ -1,0 +1,65 @@
+import numpy as np
+import pandas as pd
+
+# Step 1: Load Dataset
+df = pd.read_csv('house_data.csv')
+
+print("Original Dataset:")
+print(df)
+
+# Step 2: Standardize the Data
+X = df.values
+
+mean = np.mean(X, axis=0)
+std = np.std(X, axis=0)
+
+print("\nMean:")
+print(mean)
+
+print("\nStandard Deviation:")
+print(std)
+
+X_standardized = (X - mean) / std
+
+print("\nStep 1: Standardized Data")
+print(np.round(X_standardized, 4))
+
+# Step 3: Covariance Matrix
+cov_matrix = np.cov(X_standardized.T)
+
+print("\nStep 2: Covariance Matrix")
+print(np.round(cov_matrix, 4))
+
+# Step 4: Eigenvalues and Eigenvectors
+eigenvalues, eigenvectors = np.linalg.eig(cov_matrix)
+
+print("\nStep 3: Eigenvalues")
+print(np.round(eigenvalues, 4))
+
+print("\nStep 3: Eigenvectors")
+print(np.round(eigenvectors, 4))
+
+# Step 5: Choose Principal Component
+sorted_index = np.argsort(eigenvalues)[::-1]
+
+eigenvalues_sorted = eigenvalues[sorted_index]
+eigenvectors_sorted = eigenvectors[:, sorted_index]
+
+print("\nStep 4: Sorted Eigenvalues")
+print(np.round(eigenvalues_sorted, 4))
+
+print("\nPrincipal Component (PC1)")
+principal_component = eigenvectors_sorted[:, 0]
+print(np.round(principal_component, 4))
+
+# Step 6: Project Data onto Principal Component
+X_pca = np.dot(X_standardized, principal_component)
+
+print("\nStep 5: Data after PCA")
+print(np.round(X_pca, 4))
+
+# Step 7: Reduced Dataset
+pca_df = pd.DataFrame(X_pca, columns=['PC1'])
+
+print("\nReduced Dataset:")
+print(pca_df)
