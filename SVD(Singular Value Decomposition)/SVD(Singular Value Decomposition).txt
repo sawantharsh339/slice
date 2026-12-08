@@ -1,0 +1,19 @@
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv('data.csv')
+
+A = pd.get_dummies(df).fillna(0).astype(float).values
+
+U, S, VT = np.linalg.svd(A, full_matrices=False)
+
+k = 1
+reduced = U[:, :k] * S[:k]
+
+print("U:", U)
+print("Singular Values:", S)
+print("VT:", VT)
+print("Reduced Data:", reduced)
+
+print("Information Retained:",
+      round(sum(S[:k]**2) / sum(S**2) * 100, 2), "%")
