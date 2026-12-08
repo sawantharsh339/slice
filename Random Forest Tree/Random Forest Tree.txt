@@ -1,0 +1,37 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score
+
+# Read data from CSV file
+df = pd.read_csv("students.csv")
+
+# Separate input and output
+X = df.iloc[:, :-1].values
+y = df.iloc[:, -1].values
+
+# Split training and testing data
+X_train, X_test = X[:9], X[9:]
+y_train, y_test = y[:9], y[9:]
+
+# Create Random Forest model
+model = RandomForestClassifier(n_estimators=5, random_state=42)
+model.fit(X_train, y_train)
+
+# Predict results
+pred = model.predict(X_test)
+
+print("Actual:", y_test)
+print("Predicted:", pred)
+print("Accuracy:", accuracy_score(y_test, pred))
+
+# Display confusion matrix
+ConfusionMatrixDisplay.from_predictions(
+    y_test, pred, labels=["Pass", "Fail"]
+)
+plt.show()
+
+# Predict new student
+new_student = np.array([[4, 72, 62, 58, 6.6]])
+print("New Student Prediction:", model.predict(new_student))
